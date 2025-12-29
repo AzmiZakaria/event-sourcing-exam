@@ -48,4 +48,8 @@ public class InventoryCommandController {
                 request.status()
         ));
     }
+    @DeleteMapping("/{id}")
+    public CompletableFuture<String> deleteProduct(@PathVariable String id) {
+        return commandGateway.send(new DeleteProductCommand(id));
+    }
 }

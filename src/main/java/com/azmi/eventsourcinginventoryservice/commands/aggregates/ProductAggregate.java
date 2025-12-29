@@ -96,4 +96,12 @@ public class ProductAggregate {
         this.quantity = event.getQuantity();
         this.state = event.getState();
     }
+    // ------
+    @CommandHandler
+    public void handle(DeleteProductCommand command) {
+        log.info("DeleteProductCommand received for product: {}", command.getId());
+
+        // Publish event
+        AggregateLifecycle.apply(new ProductDeletedEvent(command.getId()));
+    }
 }
