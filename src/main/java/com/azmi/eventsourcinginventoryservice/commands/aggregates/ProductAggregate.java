@@ -104,4 +104,9 @@ public class ProductAggregate {
         // Publish event
         AggregateLifecycle.apply(new ProductDeletedEvent(command.getId()));
     }
+    @EventSourcingHandler
+    public void on(ProductDeletedEvent event) {
+        log.info("ProductDeletedEvent received for product: {}", event.getId());
+        // Mark as deleted or handle accordingly
+    }
 }
