@@ -52,4 +52,8 @@ public class InventoryCommandController {
     public CompletableFuture<String> deleteProduct(@PathVariable String id) {
         return commandGateway.send(new DeleteProductCommand(id));
     }
+    @GetMapping("/events/{id}")
+    public Stream eventStore(@PathVariable String id) {
+        return eventStore.readEvents(id).asStream();
+    }
 }

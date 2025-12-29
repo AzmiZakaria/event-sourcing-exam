@@ -68,6 +68,7 @@ public class ProductAggregate {
     }
 
     // ----------------
+    @CommandHandler
     public void handle(UpdateProductCommand command) {
         log.info("UpdateProductCommand received for product: {}", command.getId());
 
