@@ -36,4 +36,16 @@ public class InventoryCommandController {
                 request.categoryDescription()
         ));
     }
+    @PutMapping("/{id}")
+    public CompletableFuture<String> updateProduct(
+            @PathVariable String id,
+            @RequestBody UpdateProductRequestDTO request) {
+        return commandGateway.send(new UpdateProductCommand(
+                id,
+                request.name(),
+                request.price(),
+                request.quantity(),
+                request.status()
+        ));
+    }
 }
