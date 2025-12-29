@@ -66,4 +66,34 @@ public class ProductAggregate {
         this.categoryName = event.getCategoryName();
         this.categoryDescription = event.getCategoryDescription();
     }
+
+    // ----------------
+    public void handle(UpdateProductCommand command) {
+        log.info("UpdateProductCommand received for product: {}", command.getId());
+
+        // Business validation
+        if (command.getPrice().compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("Product price cannot be negative");
+        }
+        if (command.getQuantity() < 0) {
+            throw new IllegalArgumentException("Product quantity cannot be negative");
+        }
+
+        // Publish event
+        AggregateLifecycle.apply(new ProductUpdatedEvent(
+                command.getId(),
+                command.getName(),
+                command.getPrice(),
+                command.getQuantity(),
+                command.getState()
+        ));
+    }
+    @EventSourcingHandler
+    public void on(ProductUpdatedEvent event) {
+        log.info("ProductUpdatedEvent received for product: {}", event.getId());
+        this.name = event.getName();
+        this.price = event.getPrice();
+        this.quantity = event.getQuantity();
+        this.state = event.getState();
+    }
 }
