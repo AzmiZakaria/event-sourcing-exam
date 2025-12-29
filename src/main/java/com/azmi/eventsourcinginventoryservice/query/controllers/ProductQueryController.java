@@ -1,6 +1,6 @@
 package com.azmi.eventsourcinginventoryservice.query.controllers;
 
-import com.azmi.eventsourcinginventoryservice.model.ProductState;
+import com.azmi.eventsourcinginventoryservice.commands.enums.ProductStatus;
 import com.azmi.eventsourcinginventoryservice.query.entities.ProductEntity;
 import com.azmi.eventsourcinginventoryservice.query.queries.*;
 import lombok.AllArgsConstructor;
@@ -37,7 +37,7 @@ public class ProductQueryController {
     }
 
     @GetMapping("/state/{state}")
-    public CompletableFuture<List<ProductEntity>> getProductsByState(@PathVariable ProductState state) {
+    public CompletableFuture<List<ProductEntity>> getProductsByState(@PathVariable ProductStatus state) {
         return queryGateway.query(
                 new GetProductsByStateQuery(state),
                 ResponseTypes.multipleInstancesOf(ProductEntity.class)

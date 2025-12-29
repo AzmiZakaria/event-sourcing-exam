@@ -1,6 +1,6 @@
 package com.azmi.eventsourcinginventoryservice.query.entities;
 
-import com.azmi.eventsourcinginventoryservice.model.ProductState;
+import com.azmi.eventsourcinginventoryservice.commands.enums.ProductStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -21,7 +21,7 @@ public class ProductEntity {
     private int quantity;
     
     @Enumerated(EnumType.STRING)
-    private ProductState state;
+    private ProductStatus state;
     
     @ManyToOne
     @JoinColumn(name = "category_id")

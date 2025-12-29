@@ -1,6 +1,6 @@
 package com.azmi.eventsourcinginventoryservice.query.services;
 
-import com.azmi.eventsourcinginventoryservice.commands.events.ProductCreatedEvent;
+import com.azmi.eventsourcinginventoryservice.commands.events.*;
 import com.azmi.eventsourcinginventoryservice.commands.events.ProductDeletedEvent;
 import com.azmi.eventsourcinginventoryservice.commands.events.ProductUpdatedEvent;
 import com.azmi.eventsourcinginventoryservice.query.entities.CategoryEntity;
@@ -42,7 +42,7 @@ public class ProductEventHandlerService {
                 event.getName(),
                 event.getPrice(),
                 event.getQuantity(),
-                event.getState(),
+                event.getStatus(),
                 category
         );
         productRepository.save(product);
@@ -62,29 +62,6 @@ public class ProductEventHandlerService {
             log.info("Product {} updated in query database", event.getId());
         });
     }
-
-    @EventHandler
-    public void on(ProductStateUpdatedEvent event) {
-        log.info("Handling ProductStateUpdatedEvent for product: {}", event.getId());
-        
-        productRepository.findById(event.getId()).ifPresent(product -> {
-            product.setState(event.getState());
-            productRepository.save(product);
-            log.info("Product {} state updated to {} in query database", event.getId(), event.getState());
-        });
-    }
-
-    @EventHandler
-    public void on(ProductQuantityUpdatedEvent event) {
-        log.info("Handling ProductQuantityUpdatedEvent for product: {}", event.getId());
-        
-        productRepository.findById(event.getId()).ifPresent(product -> {
-            product.setQuantity(event.getQuantity());
-            productRepository.save(product);
-            log.info("Product {} quantity updated to {} in query database", event.getId(), event.getQuantity());
-        });
-    }
-
     @EventHandler
     public void on(ProductDeletedEvent event) {
         log.info("Handling ProductDeletedEvent for product: {}", event.getId());
